@@ -1,0 +1,31 @@
+# CZ: Základní cross-platform závislosti — lehké, bez GPU. Stačí pro macOS / API-only režim,
+#     kde se přepis řeči dělá přes OpenAI API (nastav OPENAI_API_KEY v .env). Instaluj takto:
+#         pip install -r requirements-base.txt
+#     Pro lokální WhisperX/diarizaci/NLLB navíc nainstaluj requirements-local.txt (viz README).
+# EN: Base cross-platform dependencies — lightweight, no GPU. Enough for macOS / API-only mode,
+#     where speech-to-text runs via the OpenAI API (set OPENAI_API_KEY in .env). Install with:
+#         pip install -r requirements-base.txt
+#     For local WhisperX/diarization/NLLB also install requirements-local.txt (see README).
+
+# --- Stahování videa/audia (stovky webů, bez klíčů) ---
+yt-dlp>=2025.1
+
+# --- Titulky z YouTube ---
+youtube-transcript-api>=1.2
+
+# --- Cloudový přepis + fallback překlad (OpenAI API) ---
+openai>=1.40
+
+# --- HTTP (stahování přímých RSS/MP3 apod.) ---
+requests>=2.31
+
+# --- ffmpeg binárka (audio → WAV, dělení velkých souborů pro OpenAI) ---
+# CZ: Přibalí ffmpeg, takže na macOS/Windows netřeba Homebrew ani ruční instalaci.
+# EN: Bundles ffmpeg, so no Homebrew / manual install needed on macOS/Windows.
+imageio-ffmpeg>=0.5
+
+# --- GUI: tkinter je součástí standardní instalace Pythonu ---
+# CZ: Moderní vzhled (Sun Valley téma pro ttk, světlé/tmavé). Když chybí, appka běží i bez něj
+#     (spadne na výchozí ttk téma). EN: Modern look (Sun Valley ttk theme, light/dark). Optional —
+#     the app falls back to the default ttk theme if it's missing.
+sv-ttk>=2.6

@@ -1,0 +1,10 @@
+.venv/
+_audio_tmp/
+output/
+.env
+__pycache__/
+*.pyc
+# CZ: uživatelské volby s případným API klíčem — nikdy necommitovat. EN: user prefs (may hold key).
+prefs.json
+.deps-installed
+.DS_Store

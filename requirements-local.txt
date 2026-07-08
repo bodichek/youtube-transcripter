@@ -1,0 +1,27 @@
+# CZ: Těžké lokální/GPU závislosti — WhisperX přepis + diarizace mluvčích (pyannote) + lokální
+#     překlad NLLB-200. Instaluj NAVÍC k requirements-base.txt:
+#         pip install -r requirements-base.txt -r requirements-local.txt
+#     Určeno pro stroje s NVIDIA GPU (Windows/Linux). Na macOS se místo toho jede přes OpenAI API.
+#
+#     torch/torchaudio musí odpovídat CUDA tvé GPU (RTX 5080 = Blackwell sm_120 → cu128 build).
+#     Instaluj torch ZVLÁŠŤ AŽ NAKONEC (viz README), ne přímo odsud:
+#         pip install --force-reinstall --no-deps torch==2.8.0 torchaudio==2.8.0 \
+#            --index-url https://download.pytorch.org/whl/cu128
+#
+# EN: Heavy local/GPU dependencies — WhisperX ASR + speaker diarization (pyannote) + local NLLB-200
+#     translation. Install IN ADDITION to requirements-base.txt:
+#         pip install -r requirements-base.txt -r requirements-local.txt
+#     Intended for machines with an NVIDIA GPU (Windows/Linux). On macOS use the OpenAI API instead.
+#     torch/torchaudio must match your GPU's CUDA (install separately, see README).
+
+# --- Přepis (ASR) + diarizace ---
+whisperx>=3.8
+pyannote.audio>=4.0
+
+# --- Lokální překlad (NLLB-200) ---
+transformers>=4.40
+sentencepiece>=0.2
+
+# --- torch / torchaudio: NEinstaluj odsud, viz komentář výše a README (cu128 build) ---
+# torch==2.8.0
+# torchaudio==2.8.0

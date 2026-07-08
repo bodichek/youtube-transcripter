@@ -1,0 +1,32 @@
+# CZ: Ověří na REÁLNÉM macOS, že API-only režim appky poběží: base závislosti se nainstalují,
+#     moduly se naimportují bez torch/whisperx, ffmpeg (imageio-ffmpeg) je dostupný a základní
+#     logika funguje. Neklikáme v GUI (runner nemá desktop) — jen import + smoke skript.
+# EN: Verifies on a REAL macOS that the app's API-only mode will run: base deps install, modules
+#     import without torch/whisperx, ffmpeg (imageio-ffmpeg) is available, basic logic works.
+name: macOS smoke test
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:   # CZ: ruční spuštění z GitHubu. EN: manual run from GitHub.
+
+jobs:
+  macos-smoke:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install base (macOS / API-only) dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-base.txt
+
+      - name: Run smoke checks (imports, ffmpeg, logic)
+        run: python scripts/ci_smoke.py

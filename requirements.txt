@@ -1,0 +1,26 @@
+# CZ: Závislosti aplikace YouTube → transkript.
+# EN: Dependencies of the YouTube → transcript app.
+#
+# POZNÁMKA / NOTE:
+#   Na tomto stroji aplikace běží nad JIŽ EXISTUJÍCÍM venv Vimeo projektu
+#   (…\scaleupboard_BR\transcription\.venv), který má whisperx + torch cu128 + pyannote.
+#   Tento soubor je pro případ, že bys chtěl(a) SAMOSTATNÝ venv.
+#
+#   torch musí odpovídat CUDA tvé GPU. RTX 5080 = Blackwell (sm_120) → cu128 build.
+#   Instaluj torch ZVLÁŠŤ (viz README), ne přímo odsud:
+#     pip install --force-reinstall --no-deps torch==2.8.0 torchaudio==2.8.0 \
+#        --index-url https://download.pytorch.org/whl/cu128
+
+# --- YouTube ---
+yt-dlp>=2025.1
+youtube-transcript-api>=1.2
+
+# --- Přepis (ASR) + diarizace ---
+whisperx>=3.8
+pyannote.audio>=4.0
+
+# --- Lokální překlad (NLLB-200) ---
+transformers>=4.40
+sentencepiece>=0.2
+
+# --- GUI: tkinter je součástí standardní instalace Pythonu (Windows) ---
